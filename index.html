@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f3c"><meta name="description" content="ADDIBA FINANCE — espace financier sécurisé.">
+<title>ADDIBA FINANCE</title>
+<style>
+:root{--navy:#101f3c;--navy2:#1b365c;--green:#20bd83;--bg:#f5f7fb;--ink:#17243a;--muted:#65738a;--line:#e2e8f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:white;padding:17px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:1.25rem;font-weight:850;letter-spacing:.025em}.brand span{color:var(--green)}.headnote{font-size:.78rem;color:#d5deeb}
+main{max-width:1120px;margin:30px auto;padding:0 18px}.hero{background:linear-gradient(125deg,var(--navy),var(--navy2));color:white;border-radius:20px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0 0 14px}.hero p{max-width:650px;color:#d8e2ef;margin:0}.hero-mark{justify-self:end;border:1px solid #ffffff35;border-radius:22px;padding:25px 30px;text-align:center}.hero-mark strong{font-size:2rem;letter-spacing:.06em}.hero-mark small{display:block;color:#c5d2e4}
+.notice{margin:20px 0;background:#fff;border:1px solid #dbe6e1;border-left:4px solid var(--green);padding:14px 16px;border-radius:12px;color:#39485b}
+.section-title{color:var(--navy);font-size:1.35rem;margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;min-height:145px}.glyph{width:36px;height:36px;border-radius:10px;background:#e7f8f1;color:#08784f;display:grid;place-items:center;font-weight:850;margin-bottom:12px}.card h3{margin:0 0 5px;color:var(--navy);font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.88rem}.state{display:inline-block;margin-top:12px;font-size:.72rem;color:#65738a;background:#f0f3f7;border-radius:20px;padding:4px 9px}
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.panel h2{margin:0 0 14px;color:var(--navy);font-size:1.15rem}label{display:block;font-size:.82rem;font-weight:650;margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid #ccd6e2;border-radius:9px;font:inherit;background:white;color:var(--ink)}input:focus{outline:2px solid #20bd8366;border-color:var(--green)}button{border:0;border-radius:9px;background:var(--green);color:#062c20;font-weight:800;padding:12px 17px;font:inherit;cursor:pointer;width:100%;margin-top:14px}button.secondary{background:#edf2f7;color:var(--navy)}button:disabled{opacity:.55;cursor:not-allowed}.small{font-size:.78rem;color:var(--muted)}.message{margin-top:12px;padding:10px 12px;border-radius:9px;background:#f0f5f8;color:#33445b;font-size:.86rem;display:none}.message.show{display:block}.account{display:none}.account.show{display:block}.account-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.account-top button{width:auto;margin:0}.profile-box{background:#f5f8fb;border-radius:12px;padding:15px;margin-top:14px}.profile-box strong{color:var(--navy)}footer{max-width:1120px;margin:28px auto;padding:0 18px 28px;color:var(--muted);font-size:.8rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-mark{justify-self:start}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.auth-wrap{grid-template-columns:1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.headnote{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">ADDIBA <span>FINANCE</span></div><div class="headnote">Espace financier sécurisé</div></header>
+<main>
+<section class="hero"><div><h1>La finance connectée, en toute confiance.</h1><p>Un espace conçu pour les particuliers, les commerçants et les entreprises. Identité sécurisée, gestion financière structurée et interopérabilité au cœur de l'expérience.</p></div><div class="hero-mark"><strong>ADDIBA</strong><small>FINANCE · UEMOA & international</small></div></section>
+<div class="notice"><strong>Ouverture progressive des services.</strong> L'inscription et l'accès au compte sont disponibles. Les opérations financières réelles seront activées uniquement après les validations réglementaires et les accords avec des prestataires agréés. Aucun dépôt ni transfert d'argent n'est proposé à ce stade.</div>
+<section id="authArea">
+<h2 class="section-title">Accéder à ADDIBA FINANCE</h2>
+<div class="auth-wrap">
+<form class="panel" id="signupForm"><h2>Créer mon accès</h2>
+<label for="name">Nom complet</label><input id="name" name="name" autocomplete="name" required maxlength="100">
+<label for="signupEmail">Adresse e-mail</label><input id="signupEmail" name="email" type="email" autocomplete="email" value="" required>
+<label for="signupPassword">Mot de passe</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="10" required>
+<p class="small">Utilise un mot de passe long et unique. La confirmation peut être envoyée par e-mail.</p>
+<button id="signupButton" type="submit">Créer mon compte</button><div id="signupMessage" class="message" role="status"></div></form>
+<form class="panel" id="loginForm"><h2>Me connecter</h2>
+<label for="loginEmail">Adresse e-mail</label><input id="loginEmail" name="email" type="email" autocomplete="email" value="" required>
+<label for="loginPassword">Mot de passe</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+<button id="loginButton" type="submit">Se connecter</button><button class="secondary" id="resetButton" type="button">Mot de passe oublié</button><div id="loginMessage" class="message" role="status"></div></form>
+</div></section>
+<section class="account" id="accountArea"><div class="panel"><div class="account-top"><div><h2>Mon espace</h2><div class="small" id="accountEmail"></div></div><button class="secondary" id="logoutButton" type="button">Déconnexion</button></div><div class="profile-box"><strong>Identité ADDIBA</strong><p id="identityStatus" class="small">Vérification de votre profil…</p><p class="small" id="addibaCode">Identifiant : chargement…</p></div>
+<div class="auth-wrap">
+<div class="panel"><h2>Demander un portefeuille</h2><label for="walletCurrency">Devise souhaitée</label><select id="walletCurrency" disabled><option value="">Aucune devise n'est actuellement activée</option></select><p class="small">Les devises sont configurées mais restent désactivées. L'ouverture de portefeuille sera disponible après les validations et l'activation officielle des services.</p><button id="walletRequestButton" type="button" disabled>Ouverture temporairement indisponible</button><div id="walletMessage" class="message" role="status"></div></div>
+<div class="panel"><h2>Mes portefeuilles</h2><div id="walletList" class="small">Chargement…</div></div>
+<div class="panel"><h2>Historique des demandes de transfert</h2><div id="transferHistory" class="small">Chargement…</div></div>
+<div class="panel"><h2>Vérification de mon identité</h2><p class="small">Dépose une demande de vérification. Les documents sont stockés dans un espace privé. Formats PDF, JPEG ou PNG, 8 Mo maximum par fichier.</p><button id="kycButton" type="button">Demander la vérification personnelle</button><label for="kycCaseSelect">Dossier de vérification</label><select id="kycCaseSelect"><option value="">Aucun dossier en attente</option></select><label for="kycDocumentType">Type de document</label><select id="kycDocumentType"><option value="identity_front">Pièce d'identité — recto</option><option value="identity_back">Pièce d'identité — verso</option><option value="proof_of_address">Justificatif de domicile</option><option value="business_registration">Document d'entreprise</option><option value="beneficial_owner">Bénéficiaire effectif</option><option value="other">Autre</option></select><label for="kycFile">Choisir un document</label><input id="kycFile" type="file" accept="application/pdf,image/jpeg,image/png"><button id="kycUploadButton" type="button">Téléverser le document en privé</button><div id="kycMessage" class="message" role="status"></div><div id="kycDocuments" class="small"></div></div>
+<div class="panel"><h2>Enregistrer une entreprise</h2>
+<label for="businessName">Dénomination légale</label><input id="businessName" maxlength="160" placeholder="Nom officiel de l'entreprise">
+<label for="businessCountry">Pays (code ISO à 2 lettres)</label><input id="businessCountry" maxlength="2" value="BF" placeholder="BF">
+<label for="businessRegistration">Numéro d'immatriculation (facultatif)</label><input id="businessRegistration" maxlength="80" placeholder="Numéro officiel">
+<button id="businessButton" type="button">Soumettre l'entreprise pour vérification</button><div id="businessMessage" class="message" role="status"></div></div>
+<div class="panel"><h2>Portefeuille commerçant</h2><p class="small">Disponible uniquement pour une entreprise vérifiée et une devise officiellement activée.</p><label for="merchantBusiness">Entreprise vérifiée</label><select id="merchantBusiness" disabled><option value="">Aucune entreprise éligible</option></select><label for="merchantCurrency">Devise</label><select id="merchantCurrency" disabled><option value="">Aucune devise active</option></select><button id="merchantWalletButton" type="button" disabled>Demander un portefeuille commerçant</button><div id="merchantWalletMessage" class="message" role="status"></div></div>
+<div class="panel"><h2>Mes vérifications</h2><div id="verificationList" class="small">Chargement…</div></div>
+<div class="panel"><h2>Sécurité administrateur</h2><p class="small">Les décisions sensibles exigent une authentification TOTP (AAL2). Configure ton application d'authentification si tu es administrateur habilité.</p><button id="mfaEnrollButton" class="secondary" type="button">Configurer l'authentification TOTP</button><div id="mfaQr"></div><label for="mfaCode">Code de l'application d'authentification</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Code à 6 chiffres"><button id="mfaVerifyButton" type="button">Vérifier le code MFA</button><div id="mfaMessage" class="message" role="status"></div></div>
+<div class="panel"><h2>Console d'administration</h2><p class="small">Accès réservé aux comptes habilités et authentifiés en MFA. Les décisions KYC/KYB et portefeuilles exigent deux administrateurs distincts donnant la même décision.</p><button id="adminLoadButton" class="secondary" type="button">Ouvrir la file de vérification</button><button id="adminDocumentsButton" class="secondary" type="button">Charger les documents KYC/KYB</button><div id="adminMessage" class="message" role="status"></div><div id="adminQueue"></div><div id="adminDocuments"></div></div>
+</div></div></section>
+<h2 class="section-title">Les services ADDIBA FINANCE</h2>
+<section class="grid" aria-label="Services"><article class="card"><div class="glyph">ID</div><h3>ADDIBA ID</h3><p>Un accès personnel sécurisé et une identité propre à l'écosystème financier.</p><span class="state">Accès en cours de mise en place</span></article>
+<article class="card"><div class="glyph">W</div><h3>Portefeuilles</h3><p>Comptes personnels et marchands, avec suivi par devise.</p><span class="state">Activation réglementaire requise</span></article>
+<article class="card"><div class="glyph">↔</div><h3>Transferts</h3><p>Transferts internes et interopérabilité via des partenaires autorisés.</p><span class="state">Partenaires à contractualiser</span></article>
+<article class="card"><div class="glyph">◎</div><h3>Mobile Money & banques</h3><p>Connecteurs de paiement et de règlement sécurisés.</p><span class="state">Intégrations à valider</span></article>
+<article class="card"><div class="glyph">▤</div><h3>Espace commerçant</h3><p>Encaissements, suivi des règlements et outils de gestion professionnelle.</p><span class="state">Préparation</span></article>
+<article class="card"><div class="glyph">API</div><h3>FINANCE CONNECT</h3><p>Services d'intégration destinés aux entreprises et partenaires approuvés.</p><span class="state">Préparation</span></article></section>
+</main>
+<footer>© ADDIBA FINANCE. Les services financiers sont soumis aux autorisations applicables, aux contrôles de conformité et aux contrats des prestataires agréés.</footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.0';
+const SUPABASE_URL='https://rmowhbhemspyrgyonwag.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+function message(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
+function friendly(error){const m=error?.message||'Une erreur est survenue.';return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':m}
+function setBusy(id,busy,label){const b=$(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
+async function refreshMfaStatus(){
+ try{
+  const [{data:aal,error:aalError},{data:factors,error:factorsError}]=await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(),supabase.auth.mfa.listFactors()]);
+  if(aalError)throw aalError;if(factorsError)throw factorsError;
+  const verifiedTotp=(factors.totp||[]).some(f=>f.status==='verified');
+  if(aal.currentLevel==='aal2')message('mfaMessage','TOTP vérifiée : cette session dispose du niveau de sécurité AAL2.');
+  else if(verifiedTotp)message('mfaMessage','Une MFA TOTP est déjà enregistrée. Vérifie-la avec le bouton ci-dessous pour obtenir AAL2 et accéder aux actions administratives.');
+  else message('mfaMessage','Aucune MFA TOTP vérifiée. Configure-la ci-dessous avant toute action administrative sensible.');
+ }catch(e){message('mfaMessage','Vérification MFA indisponible : '+friendly(e));}
+}
+function renderSession(session){
+ $('authArea').style.display=session?'none':'block';$('accountArea').classList.toggle('show',!!session);
+ if(session){$('accountEmail').textContent=session.user.email||'Compte connecté';$('identityStatus').textContent='Compte authentifié. Les vérifications d'identité et d'éligibilité seront demandées avant toute activation de service.';refreshMfaStatus();loadFinanceAccount();}
+}
+async function api(action,body={}){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session) throw new Error('Session expirée. Reconnecte-toi.');
+ const {data,error}=await supabase.functions.invoke('finance-api',{body:{action,...body}});
+ if(error) throw error;
+ if(data?.error) throw new Error(data.error);
+ return data;
+}
+async function loadFinanceAccount(){
+ try{
+  const data=await api('me');
+  $('addibaCode').textContent='Identifiant : '+(data.identity?.addiba_id||'En cours de création');
+  const result=await api('wallets');
+  const walletList=$('walletList');walletList.replaceChildren();
+  if(!result.wallets?.length){walletList.textContent='Aucun portefeuille ouvert.';}
+  for(const w of (result.wallets||[])){
+   const card=document.createElement('div');card.className='profile-box';
+   const title=document.createElement('strong');title.textContent=w.wallet_kind==='personal'?'Portefeuille personnel':'Portefeuille';
+   const status=document.createElement('p');status.className='small';status.textContent='Statut : '+w.status;
+   const bs=(result.balances||[]).filter(b=>b.wallet_id===w.id);
+   const balance=document.createElement('p');balance.className='small';
+   balance.textContent=bs.length?bs.map(b=>b.currency_code+' : '+b.balance_minor).join(' · '):'Aucun solde disponible';
+   card.append(title,status,balance);walletList.append(card);
+  }
+  const history=await api('transfer_history');
+  const historyBox=$('transferHistory');historyBox.replaceChildren();
+  if(!history.requests?.length){historyBox.textContent='Aucune demande de transfert.';}
+  for(const item of (history.requests||[])){
+   const row=document.createElement('div');row.className='profile-box';
+   const ref=document.createElement('strong');ref.textContent=item.reference;
+   const details=document.createElement('p');details.className='small';
+   details.textContent=(Number(item.amount_minor).toLocaleString('fr-FR')+' '+item.currency_code+' · '+item.status+' · '+new Date(item.created_at).toLocaleString('fr-FR'));
+   row.append(ref,details);historyBox.append(row);
+  }
+  const verification=await api('verification_status');
+  const businessSelect=$('merchantBusiness');businessSelect.replaceChildren();
+  const eligibleBusinesses=(verification.businesses||[]).filter(b=>b.verification_status==='verified');
+  const businessOption=document.createElement('option');businessOption.value='';businessOption.textContent=eligibleBusinesses.length?'Choisir une entreprise':'Aucune entreprise vérifiée';businessSelect.append(businessOption);
+  for(const b of eligibleBusinesses){const option=document.createElement('option');option.value=b.id;option.textContent=b.legal_name;businessSelect.append(option);}
+  const currencies=await api('currencies');
+  const currencySelect=$('merchantCurrency');currencySelect.replaceChildren();
+  const currencyOption=document.createElement('option');currencyOption.value='';currencyOption.textContent=currencies.currencies?.length?'Choisir une devise':'Aucune devise active';currencySelect.append(currencyOption);
+  for(const c of (currencies.currencies||[])){const option=document.createElement('option');option.value=c.code;option.textContent=c.code+' — '+c.name;currencySelect.append(option);}
+  businessSelect.disabled=!eligibleBusinesses.length;currencySelect.disabled=!(currencies.currencies||[]).length;
+  $('merchantWalletButton').disabled=!eligibleBusinesses.length||!(currencies.currencies||[]).length;
+  const caseSelect=$('kycCaseSelect');caseSelect.replaceChildren();
+  const openCases=(verification.verification_cases||[]).filter(v=>['pending','in_review'].includes(v.status));
+  const caseOpt=document.createElement('option');caseOpt.value='';caseOpt.textContent=openCases.length?'Choisir un dossier':'Aucun dossier en attente';caseSelect.append(caseOpt);
+  for(const c of openCases){const opt=document.createElement('option');opt.value=c.id;opt.textContent=(c.case_type==='kyc'?'Personnel':'Entreprise')+' · '+c.status+' · '+new Date(c.created_at).toLocaleDateString('fr-FR');caseSelect.append(opt);}
+  const vbox=$('verificationList');vbox.replaceChildren();
+  const entries=[...(verification.verification_cases||[]).map(v=>({kind:v.case_type==='kyc'?'Vérification personnelle':'Vérification entreprise',status:v.status,created_at:v.created_at})),...(verification.businesses||[]).map(b=>({kind:'Entreprise : '+b.legal_name,status:b.verification_status,created_at:b.created_at}))];
+  if(!entries.length){vbox.textContent='Aucune demande de vérification enregistrée.';}
+  for(const v of entries){
+   const row=document.createElement('div');row.className='profile-box';
+   const title=document.createElement('strong');title.textContent=v.kind;
+   const detail=document.createElement('p');detail.className='small';detail.textContent='Statut : '+v.status+' · '+new Date(v.created_at).toLocaleDateString('fr-FR');
+   row.append(title,detail);vbox.append(row);
+  }
+  const docsBox=$('kycDocuments');docsBox.replaceChildren();
+  if(!(verification.documents||[]).length){docsBox.textContent='Aucun document envoyé.';}
+  for(const doc of verification.documents||[]){
+   const p=document.createElement('p');p.className='small';p.textContent=doc.document_type+' · '+doc.status+' · '+new Date(doc.created_at).toLocaleDateString('fr-FR');docsBox.append(p);
+  }
+ }catch(e){$('walletList').textContent=friendly(e);$('transferHistory').textContent='Historique indisponible.';$('addibaCode').textContent='Identifiant non disponible pour le moment.'}
+}
+async function refreshSession(){const {data:{session}}=await supabase.auth.getSession();renderSession(session)}
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();setBusy('signupButton',true,'Créer mon compte');
+ const name=$('name').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
+ const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});
+ setBusy('signupButton',false,'Créer mon compte');
+ if(error){message('signupMessage',friendly(error));return}
+ message('signupMessage',data.session?'Compte créé. Tu es connecté.':'Compte créé. Consulte ton e-mail pour confirmer ton adresse avant de te connecter.');
+ await refreshSession();
+});
+let pendingMfaChallengeId='';
+let pendingMfaFactorId='';
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();setBusy('loginButton',true,'Se connecter');
+ const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+ setBusy('loginButton',false,'Se connecter');
+ if(error){message('loginMessage',friendly(error));return}
+ try{
+  const [{data:aal,error:aalError},{data:factors,error:factorsError}]=await Promise.all([
+   supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+   supabase.auth.mfa.listFactors()
+  ]);
+  if(aalError)throw aalError;if(factorsError)throw factorsError;
+  const verified=(factors.totp||[]).find(f=>f.status==='verified');
+  if(aal.nextLevel==='aal2'&&aal.currentLevel!=='aal2'&&verified){
+   const challenge=await supabase.auth.mfa.challenge({factorId:verified.id});
+   if(challenge.error)throw challenge.error;
+   pendingMfaFactorId=verified.id;pendingMfaChallengeId=challenge.data.id;mfaFactorId=verified.id;
+   message('mfaMessage','Mot de passe accepté. Termine la connexion en saisissant le code TOTP à 6 chiffres puis en appuyant sur « Vérifier le code MFA ».');
+  }else if(aal.currentLevel==='aal2'){
+   message('mfaMessage','Connexion sécurisée : niveau AAL2 déjà vérifié.');
+  }else if(verified){
+   message('mfaMessage','Compte connecté. Une MFA TOTP est enregistrée ; vérifie-la avant toute action administrative sensible.');
+  }else{
+   message('mfaMessage','Compte connecté. Aucune MFA TOTP vérifiée : configure-la avant toute action administrative sensible.');
+  }
+ }catch(mfaError){message('mfaMessage','Connexion établie, mais contrôle MFA indisponible : '+friendly(mfaError));}
+ await refreshSession();
+});
+$('resetButton').addEventListener('click',async()=>{
+ const email=$('loginEmail').value.trim();if(!email){message('loginMessage','Saisis ton adresse e-mail pour recevoir le lien de réinitialisation.');return}
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ message('loginMessage',error?friendly(error):'Si un compte correspond à cette adresse, un e-mail de réinitialisation sera envoyé.');
+});
+$('logoutButton').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){message('loginMessage',friendly(error));return}await refreshSession()});
+$('kycButton').addEventListener('click',async()=>{
+ setBusy('kycButton',true,'Demander la vérification personnelle');
+ try{const r=await api('request_kyc');message('kycMessage',r.message||'Demande enregistrée.');await loadFinanceAccount();}
+ catch(e){message('kycMessage',friendly(e))}
+ setBusy('kycButton',false,'Demander la vérification personnelle');
+});
+$('businessButton').addEventListener('click',async()=>{
+ setBusy('businessButton',true,'Soumettre pour vérification');
+ try{
+  const r=await api('register_business',{legal_name:$('businessName').value.trim(),country_code:$('businessCountry').value.trim().toUpperCase(),registration_number:$('businessRegistration').value.trim()||null});
+  message('businessMessage',r.message||'Entreprise soumise.');
+  await loadFinanceAccount();
+ }catch(e){message('businessMessage',friendly(e))}
+ setBusy('businessButton',false,'Soumettre l'entreprise pour vérification');
+});
+$('merchantWalletButton').addEventListener('click',async()=>{
+ setBusy('merchantWalletButton',true,'Soumission en cours');
+ try{
+  const r=await api('request_merchant_wallet',{business_id:$('merchantBusiness').value,currency_code:$('merchantCurrency').value});
+  message('merchantWalletMessage',r.message||'Demande enregistrée.');await loadFinanceAccount();
+ }catch(e){message('merchantWalletMessage',friendly(e))}
+ setBusy('merchantWalletButton',false,'Demander un portefeuille commerçant');
+});
+$('adminLoadButton').addEventListener('click',async()=>{
+ setBusy('adminLoadButton',true,'Chargement de la file');
+ const queueBox=$('adminQueue');queueBox.replaceChildren();
+ try{
+  const result=await api('admin_review_queue');
+  message('adminMessage','File administrative chargée. Chaque décision exige une seconde personne habilitée.');
+  const addGroup=(title,items,type)=>{
+   const h=document.createElement('h3');h.textContent=title;queueBox.append(h);
+   if(!items.length){const p=document.createElement('p');p.className='small';p.textContent='Aucun dossier en attente.';queueBox.append(p);return;}
+   for(const item of items){
+    const card=document.createElement('div');card.className='profile-box';
+    const heading=document.createElement('strong');heading.textContent=type==='verification'?(item.case_type==='kyc'?'Vérification personnelle':'Entreprise : '+(item.legal_name||'Dossier entreprise')):'Portefeuille '+item.currency_code;
+    const detail=document.createElement('p');detail.className='small';detail.textContent='Statut : '+item.status+' · '+(item.awaiting_second_approval?'Première décision en attente de confirmation':'Première décision à soumettre')+' · '+new Date(item.created_at).toLocaleDateString('fr-FR');
+    card.append(heading,detail);
+    const actions=document.createElement('div');actions.className='auth-wrap';
+    for(const decision of ['approved','rejected']){
+     const btn=document.createElement('button');btn.type='button';btn.textContent=decision==='approved'?'Soumettre / confirmer approbation':'Soumettre / confirmer refus';btn.className=decision==='approved'?'':'secondary';
+     btn.addEventListener('click',async()=>{
+      btn.disabled=true;
+      try{
+       const r=type==='wallet'?await api('admin_review_wallet',{request_id:item.id,decision}):await api('admin_review_verification',{case_id:item.id,decision});
+       const state=r.result?.status||'enregistré';
+       message('adminMessage',state==='awaiting_second_approver'?'Première décision enregistrée. Un autre administrateur doit confirmer la même décision.':'Deuxième approbation enregistrée. La décision est finalisée.');
+       $('adminLoadButton').click();
+      }catch(e){message('adminMessage',friendly(e));btn.disabled=false}
+     });
+     actions.append(btn);
+    }
+    card.append(actions);queueBox.append(card);
+   }
+  };
+  addGroup('Vérifications personnelles et entreprises',result.queue?.verification_cases||[],'verification');
+  addGroup('Demandes de portefeuilles',result.queue?.wallet_requests||[],'wallet');
+ }catch(e){message('adminMessage',friendly(e));}
+ setBusy('adminLoadButton',false,'Ouvrir la file de vérification');
+});
+$('kycUploadButton').addEventListener('click',async()=>{
+ const file=$('kycFile').files?.[0],caseId=$('kycCaseSelect').value;
+ if(!file||!caseId){message('kycMessage','Choisis un dossier et un fichier.');return}
+ setBusy('kycUploadButton',true,'Téléversement sécurisé…');
+ try{
+  const signed=await api('request_kyc_document_upload',{case_id:caseId,document_type:$('kycDocumentType').value,mime_type:file.type,file_size_bytes:file.size});
+  const {error:uploadError}=await supabase.storage.from('addiba-kyc-private').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type});
+  if(uploadError) throw uploadError;
+  const confirmed=await api('confirm_kyc_document_upload',{document_id:signed.document.id});
+  message('kycMessage',confirmed.message||'Document reçu. Il reste à examiner.');
+  $('kycFile').value='';
+ }catch(e){message('kycMessage',friendly(e))}
+ setBusy('kycUploadButton',false,'Téléverser le document en privé');
+});
+$('adminDocumentsButton').addEventListener('click',async()=>{
+ setBusy('adminDocumentsButton',true,'Chargement des documents');
+ const box=$('adminDocuments');box.replaceChildren();
+ try{
+  const result=await api('admin_document_queue');
+  if(!result.documents?.length){box.textContent='Aucun document à examiner.';}
+  for(const doc of result.documents||[]){
+   const card=document.createElement('div');card.className='profile-box';
+   const title=document.createElement('strong');title.textContent=doc.document_type+' · '+doc.mime_type+' · '+Math.ceil(doc.file_size_bytes/1024)+' Ko';
+   const link=document.createElement('a');link.href=doc.review_url||'#';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir le document (lien temporaire)';
+   const actions=document.createElement('div');actions.className='auth-wrap';
+   for(const decision of ['accepted','rejected']){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=decision==='accepted'?'Accepter le document':'Refuser le document';btn.className=decision==='accepted'?'':'secondary';
+    btn.addEventListener('click',async()=>{
+     btn.disabled=true;
+     try{await api('admin_document_review',{document_id:doc.id,decision});message('adminMessage','Examen documentaire enregistré.');$('adminDocumentsButton').click();}
+     catch(e){message('adminMessage',friendly(e));btn.disabled=false}
+    });
+    actions.append(btn);
+   }
+   card.append(title,link,actions);box.append(card);
+  }
+ }catch(e){message('adminMessage',friendly(e))}
+ setBusy('adminDocumentsButton',false,'Charger les documents KYC/KYB');
+});
+let mfaFactorId='';
+$('mfaEnrollButton').addEventListener('click',async()=>{
+ setBusy('mfaEnrollButton',true,'Préparation TOTP');
+ try{
+  const {data,error}=await supabase.auth.mfa.enroll({factorType:'totp',friendlyName:'ADDIBA FINANCE'});
+  if(error) throw error;
+  mfaFactorId=data.id;
+  const img=document.createElement('img');img.alt='QR code MFA';img.src=data.totp.qr_code;img.style.maxWidth='220px';img.style.display='block';img.style.margin='12px auto';
+  const secret=document.createElement('p');secret.className='small';secret.textContent='Clé de secours manuelle : '+data.totp.secret;
+  $('mfaQr').replaceChildren(img,secret);
+  message('mfaMessage','Scanne le QR code avec une application d’authentification, puis saisis le code à 6 chiffres.');
+ }catch(e){message('mfaMessage',friendly(e))}
+ setBusy('mfaEnrollButton',false,'Configurer l’authentification TOTP');
+});
+$('mfaVerifyButton').addEventListener('click',async()=>{
+ try{
+  if(!mfaFactorId){const factors=await supabase.auth.mfa.listFactors();if(factors.error)throw factors.error;mfaFactorId=factors.data.totp.find(f=>f.status==='verified')?.id||'';}
+  if(!mfaFactorId) throw new Error('Commence par configurer TOTP.');
+  let challengeId=pendingMfaChallengeId;
+  if(!challengeId){const challenge=await supabase.auth.mfa.challenge({factorId:mfaFactorId});if(challenge.error)throw challenge.error;challengeId=challenge.data.id;}
+  const code=$('mfaCode').value.trim();
+  if(!/^\d{6}$/.test(code))throw new Error('Saisis le code à 6 chiffres de ton application d’authentification.');
+  const verify=await supabase.auth.mfa.verify({factorId:mfaFactorId,challengeId,code});
+  if(verify.error)throw verify.error;
+  pendingMfaChallengeId='';pendingMfaFactorId='';$('mfaCode').value='';
+  message('mfaMessage','Authentification multifacteur vérifiée. La session est maintenant au niveau AAL2 si ton compte possède un rôle autorisé.');
+  await refreshMfaStatus();
+ }catch(e){message('mfaMessage',friendly(e))}
+});
+$('walletRequestButton').addEventListener('click',async()=>{
+ setBusy('walletRequestButton',true,'Soumettre ma demande');
+ try{
+  const result=await api('open_wallet',{currency_code:$('walletCurrency').value});
+  message('walletMessage',result.message||'Demande enregistrée.');
+  await loadFinanceAccount();
+ }catch(e){message('walletMessage',friendly(e))}
+ setBusy('walletRequestButton',false,'Soumettre ma demande');
+});
+supabase.auth.onAuthStateChange((_event,session)=>{renderSession(session)});
+await refreshSession();
+</script>
+</body></html>
