@@ -62,21 +62,13 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.hero{background:linear-gr
 <article class="card"><div class="glyph">API</div><h3>FINANCE CONNECT</h3><p>Services d'intégration destinés aux entreprises et partenaires approuvés.</p><span class="state">Préparation</span></article></section>
 </main>
 <footer>© ADDIBA FINANCE. Les services financiers sont soumis aux autorisations applicables, aux contrôles de conformité et aux contrats des prestataires agréés.</footer>
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.0';
-const SUPABASE_URL='https://rmowhbhemspyrgyonwag.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
-const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=id=>document.getElementById(id);
-function message(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
-function friendly(error){const m=error?.message||'Une erreur est survenue.';return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':m}
-function setBusy(id,busy,label){const b=$(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
+<script>
 document.addEventListener('click',event=>{
  const button=event.target.closest('.password-toggle');
  if(!button)return;
  event.preventDefault();
  event.stopPropagation();
- const field=$(button.getAttribute('data-password-target'));
+ const field=document.getElementById(button.getAttribute('data-password-target'));
  if(!field)return;
  const show=field.type==='password';
  field.type=show?'text':'password';
@@ -87,6 +79,17 @@ document.addEventListener('click',event=>{
   ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>'
   :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 },true);
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.0';
+const SUPABASE_URL='https://rmowhbhemspyrgyonwag.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+function message(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
+function friendly(error){const m=error?.message||'Une erreur est survenue.';return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':m}
+function setBusy(id,busy,label){const b=$(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
+
 async function refreshMfaStatus(){
  try{
   const [{data:aal,error:aalError},{data:factors,error:factorsError}]=await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(),supabase.auth.mfa.listFactors()]);
