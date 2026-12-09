@@ -29,8 +29,8 @@ main{max-width:1120px;margin:30px auto;padding:0 18px}.hero{background:linear-gr
 <form class="panel" id="signupForm"><h2>Créer mon accès</h2>
 <label for="name">Nom complet</label><input id="name" name="name" autocomplete="name" required maxlength="100">
 <label for="signupEmail">Adresse e-mail</label><input id="signupEmail" name="email" type="email" autocomplete="email" value="" required>
-<label for="signupPassword">Mot de passe</label><div class="password-wrap"><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="10" required><button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<p class="small">Utilise un mot de passe long et unique. La confirmation peut être envoyée par e-mail.</p>
+<label for="signupPassword">Mot de passe</label><div class="password-wrap"><input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="passwordHelp" title="10 caractères minimum"><button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<p class="small" id="passwordHelp">10 caractères minimum. Utilise un mot de passe long et unique. La confirmation peut être envoyée par e-mail.</p>
 <button id="signupButton" type="submit">Créer mon compte</button><div id="signupMessage" class="message" role="status"></div></form>
 <form class="panel" id="loginForm"><h2>Me connecter</h2>
 <label for="loginEmail">Adresse e-mail</label><input id="loginEmail" name="email" type="email" autocomplete="email" value="" required>
@@ -87,7 +87,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 function message(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
-function friendly(error){const m=error?.message||'Une erreur est survenue.';return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':m}
+function friendly(error){const m=error?.message||'Une erreur est survenue.';const low=m.toLowerCase();return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':low.includes('password')&&(low.includes('short')||low.includes('least')||low.includes('length'))?'Mot de passe trop court : utilise au moins 10 caractères.':low.includes('weak password')?'Mot de passe trop facile à deviner. Choisis une combinaison plus longue et unique.':m}
 function setBusy(id,busy,label){const b=$(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
 
 async function refreshMfaStatus(){
@@ -170,14 +170,22 @@ async function loadFinanceAccount(){
  }catch(e){$('walletList').textContent=friendly(e);$('transferHistory').textContent='Historique indisponible.';$('addibaCode').textContent='Identifiant non disponible pour le moment.'}
 }
 async function refreshSession(){const {data:{session}}=await supabase.auth.getSession();renderSession(session)}
+$('signupPassword').addEventListener('input',()=>{
+ const field=$('signupPassword');
+ field.setCustomValidity(field.value.length>0&&field.value.length<10?'Le mot de passe doit contenir au moins 10 caractères.':'');
+});
 $('signupForm').addEventListener('submit',async e=>{
- e.preventDefault();setBusy('signupButton',true,'Créer mon compte');
+ e.preventDefault();
  const name=$('name').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
- const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});
- setBusy('signupButton',false,'Créer mon compte');
- if(error){message('signupMessage',friendly(error));return}
- message('signupMessage',data.session?'Compte créé. Tu es connecté.':'Compte créé. Consulte ton e-mail pour confirmer ton adresse avant de te connecter.');
- await refreshSession();
+ if(password.length<10){$('signupPassword').setCustomValidity('Le mot de passe doit contenir au moins 10 caractères.');$('signupPassword').reportValidity();message('signupMessage','Ton mot de passe doit contenir au moins 10 caractères.');return}
+ setBusy('signupButton',true,'Créer mon compte');
+ try{
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});
+  if(error){message('signupMessage',friendly(error));return}
+  message('signupMessage',data.session?'Compte créé. Tu es connecté.':'Compte créé. Consulte ton e-mail pour confirmer ton adresse avant de te connecter.');
+  await refreshSession();
+ }catch(error){message('signupMessage','Impossible de terminer l’inscription pour le moment. Vérifie ta connexion puis réessaie. Détail : '+friendly(error))}
+ finally{setBusy('signupButton',false,'Créer mon compte')}
 });
 let pendingMfaChallengeId='';
 let pendingMfaFactorId='';
