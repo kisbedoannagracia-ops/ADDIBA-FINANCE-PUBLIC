@@ -170,14 +170,9 @@ async function loadFinanceAccount(){
  }catch(e){$('walletList').textContent=friendly(e);$('transferHistory').textContent='Historique indisponible.';$('addibaCode').textContent='Identifiant non disponible pour le moment.'}
 }
 async function refreshSession(){const {data:{session}}=await supabase.auth.getSession();renderSession(session)}
-$('signupPassword').addEventListener('input',()=>{
- const field=$('signupPassword');
- field.setCustomValidity(field.value.length>0&&field.value.length<10?'Le mot de passe doit contenir au moins 10 caractères.':'');
-});
 $('signupForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const name=$('name').value.trim(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;
- if(password.length<10){$('signupPassword').setCustomValidity('Le mot de passe doit contenir au moins 10 caractères.');$('signupPassword').reportValidity();message('signupMessage','Ton mot de passe doit contenir au moins 10 caractères.');return}
  setBusy('signupButton',true,'Créer mon compte');
  try{
   const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});
