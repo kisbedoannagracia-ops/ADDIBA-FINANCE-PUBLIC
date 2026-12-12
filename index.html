@@ -82,9 +82,13 @@ document.addEventListener('click',event=>{
 </script>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.0';
-const SUPABASE_URL='https://rmowhbhemspyrgyonwag.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
+// ADDIBA is the only user credential provider for both platforms.
+const SUPABASE_URL='https://anvbmvrsvulcikkewzrz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_jMVDUGXVl_9m5F0wHTyTmw_oQxNRq9-';
+const FINANCE_URL='https://rmowhbhemspyrgyonwag.supabase.co';
+const FINANCE_PUBLISHABLE_KEY='sb_publishable_Ur64Wtjs016A3kch1poGjg_LUFJ-sV9';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const financeStorage=createClient(FINANCE_URL,FINANCE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const $=id=>document.getElementById(id);
 function message(id,text){const el=$(id);el.textContent=text;el.classList.add('show')}
 function friendly(error){const m=error?.message||'Une erreur est survenue.';const low=m.toLowerCase();return m.includes('Invalid login credentials')?'Identifiants incorrects. Vérifie ton e-mail et ton mot de passe.':m.includes('User already registered')?'Cette adresse e-mail possède déjà un compte. Essaie de te connecter.':low.includes('password')&&(low.includes('short')||low.includes('least')||low.includes('length'))?'Mot de passe trop court selon les règles de sécurité du service.':low.includes('weak password')?'Mot de passe trop facile à deviner. Choisis une combinaison plus longue et unique.':m}
@@ -106,10 +110,14 @@ function renderSession(session){
 }
 async function api(action,body={}){
  const {data:{session}}=await supabase.auth.getSession();
- if(!session) throw new Error('Session expirée. Reconnecte-toi.');
- const {data,error}=await supabase.functions.invoke('finance-api',{body:{action,...body}});
- if(error) throw error;
- if(data?.error) throw new Error(data.error);
+ if(!session) throw new Error('Session ADDIBA expirée. Reconnecte-toi.');
+ const response=await fetch(FINANCE_URL+'/functions/v1/finance-api',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','apikey':FINANCE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},
+  body:JSON.stringify({action,...body})
+ });
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok||data?.error) throw new Error(data?.error||'Le service Finance est momentanément indisponible.');
  return data;
 }
 async function loadFinanceAccount(){
@@ -282,7 +290,7 @@ $('kycUploadButton').addEventListener('click',async()=>{
  setBusy('kycUploadButton',true,'Téléversement sécurisé…');
  try{
   const signed=await api('request_kyc_document_upload',{case_id:caseId,document_type:$('kycDocumentType').value,mime_type:file.type,file_size_bytes:file.size});
-  const {error:uploadError}=await supabase.storage.from('addiba-kyc-private').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type});
+  const {error:uploadError}=await financeStorage.storage.from('addiba-kyc-private').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type});
   if(uploadError) throw uploadError;
   const confirmed=await api('confirm_kyc_document_upload',{document_id:signed.document.id});
   message('kycMessage',confirmed.message||'Document reçu. Il reste à examiner.');
